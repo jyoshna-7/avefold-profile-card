@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f5f7">
+  <title>Kanampalli Jyoshna | Profile</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f2f5f7;
+      --card: #ffffff;
+      --text: #17212b;
+      --muted: #65717d;
+      --accent: #176b65;
+      --accent-soft: #e5f3f0;
+      --border: #e4e9ed;
+      --shadow: 0 24px 70px rgb(24 44 55 / 11%);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      background: var(--page);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    body.dark {
+      color-scheme: dark;
+      --page: #11191d;
+      --card: #1b272c;
+      --text: #edf3f4;
+      --muted: #a4b1b5;
+      --accent: #7bd0bf;
+      --accent-soft: #263e3d;
+      --border: #314147;
+      --shadow: 0 24px 70px rgb(0 0 0 / 30%);
+    }
+
+    .profile-card {
+      width: min(100%, 440px);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .card-top {
+      height: 112px;
+      background: linear-gradient(120deg, #176b65, #6db5a0);
+    }
+
+    .card-content { padding: 0 32px 32px; }
+
+    .avatar {
+      width: 88px;
+      height: 88px;
+      margin-top: -44px;
+      display: grid;
+      place-items: center;
+      border: 5px solid var(--card);
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 27px;
+      font-weight: 750;
+      letter-spacing: -1px;
+    }
+
+    .eyebrow {
+      margin: 22px 0 7px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+
+    h1 { margin: 0; font-size: clamp(29px, 7vw, 36px); letter-spacing: -1.5px; }
+    .role { margin: 8px 0 0; color: var(--muted); font-size: 16px; }
+
+    .divider { height: 1px; margin: 26px 0 22px; background: var(--border); }
+    h2 { margin: 0 0 14px; font-size: 13px; letter-spacing: .3px; }
+
+    .skills { display: flex; flex-wrap: wrap; gap: 9px; }
+    .skill {
+      padding: 9px 13px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .contact-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+      padding: 11px 15px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    .resume-button {
+      color: #fff;
+      text-decoration: none;
+    }
+    .contact-button:hover { opacity: .9; transform: translateY(-1px); }
+    .contact-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .contact-email {
+      margin-top: 16px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--page);
+    }
+    .contact-email h2 { margin-bottom: 8px; }
+    .email-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .email-address { margin: 0; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+    .copy-button {
+      flex: 0 0 auto;
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--card);
+      color: var(--text);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .copy-button:hover { border-color: var(--accent); }
+    .copy-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .copy-status { min-height: 18px; margin: 8px 0 0; color: var(--accent); font-size: 12px; }
+
+    .note { margin: 0; color: var(--muted); font-size: 12px; }
+    .theme-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 13px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .theme-button:hover { border-color: var(--accent); }
+    .theme-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    @media (max-width: 420px) {
+      body { padding: 18px; }
+      .card-content { padding-inline: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="profile-card" aria-labelledby="profile-name">
+    <div class="card-top" aria-hidden="true"></div>
+    <section class="card-content">
+      <div class="avatar" aria-label="Kanampalli Jyoshna initials">KJ</div>
+      <p class="eyebrow">Personal profile</p>
+      <h1 id="profile-name">Kanampalli Jyoshna</h1>
+      <p class="role">Software Developer</p>
+
+      <div class="divider"></div>
+      <h2>Technical skills</h2>
+      <div class="skills" aria-label="Technical skills">
+        <span class="skill">Python</span>
+        <span class="skill">React.js</span>
+        <span class="skill">SQL</span>
+      </div>
+
+      <a class="contact-button resume-button" href="Jyoshna-Kanampalli_Resume.pdf" download="Jyoshna-Kanampalli_Resume.pdf">
+        Download Resume <span aria-hidden="true">↓</span>
+      </a>
+
+      <button class="contact-button" id="contact-toggle" type="button" aria-expanded="false" aria-controls="contact-email">
+        Contact Me <span aria-hidden="true">↗</span>
+      </button>
+      <section class="contact-email" id="contact-email" aria-labelledby="contact-heading" hidden>
+        <h2 id="contact-heading">Contact Information</h2>
+        <div class="email-row">
+          <p class="email-address" id="email-address">jyoshna724@gmail.com</p>
+          <button class="copy-button" id="copy-email" type="button">Copy Email</button>
+        </div>
+        <p class="copy-status" id="copy-status" aria-live="polite"></p>
+      </section>
+
+      <div class="card-footer">
+        <p class="note">Open to new opportunities.</p>
+        <button class="theme-button" id="theme-toggle" type="button" aria-pressed="false">
+          <span id="theme-icon" aria-hidden="true">☾</span>
+          <span id="theme-label">Dark mode</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const toggle = document.querySelector("#theme-toggle");
+    const label = document.querySelector("#theme-label");
+    const icon = document.querySelector("#theme-icon");
+    const contactToggle = document.querySelector("#contact-toggle");
+    const contactEmail = document.querySelector("#contact-email");
+    const copyEmailButton = document.querySelector("#copy-email");
+    const copyStatus = document.querySelector("#copy-status");
+
+    toggle.addEventListener("click", () => {
+      const isDark = document.body.classList.toggle("dark");
+      toggle.setAttribute("aria-pressed", String(isDark));
+      label.textContent = isDark ? "Light mode" : "Dark mode";
+      icon.textContent = isDark ? "☀" : "☾";
+    });
+
+    contactToggle.addEventListener("click", () => {
+      const isExpanded = contactToggle.getAttribute("aria-expanded") === "true";
+      contactToggle.setAttribute("aria-expanded", String(!isExpanded));
+      contactEmail.hidden = isExpanded;
+      contactToggle.querySelector("span").textContent = isExpanded ? "↗" : "✓";
+      if (isExpanded) {
+        copyEmailButton.textContent = "Copy Email";
+        copyStatus.textContent = "";
+      }
+    });
+
+    copyEmailButton.addEventListener("click", async () => {
+      const email = document.querySelector("#email-address").textContent.trim();
+      try {
+        await navigator.clipboard.writeText(email);
+        copyStatus.textContent = "Email copied to clipboard.";
+        copyEmailButton.textContent = "Copied!";
+      } catch {
+        copyStatus.textContent = "Copy was blocked by your browser. Select the email address and copy it manually.";
+      }
+    });
+  </script>
+</body>
+</html>
